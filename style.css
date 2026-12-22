@@ -2,7 +2,7 @@
   --verde:#02874C; --musgo:#24431D; --baunilha:#FFF2C3; --creme:#FDEDDD;
   --brigadeiro:#873B02; --caramelo:#C38F47; --menta:#56D786; --rosa:#FBA3A0;
   --card:#FFF8EC; --r:28px;
-  --logo:'Pacifico','Great Vibes',cursive; --serif:'Instrument Serif',serif; --script:'Great Vibes',cursive; --sans:'DM Sans',system-ui,sans-serif;
+  --logo:'Oleo Script','Pacifico','Great Vibes',cursive; --serif:'Instrument Serif',serif; --script:'Great Vibes',cursive; --sans:'DM Sans',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -56,7 +56,7 @@ nav{position:fixed;inset:40px 0 auto;z-index:50}
 .hero::after{width:420px;height:420px;left:-140px;bottom:-140px;background:radial-gradient(circle,rgba(255,242,195,.18),transparent 65%)}
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
 .hero .eyebrow{color:#bfe9c9}
-.hero h1{font-family:var(--logo);font-size:clamp(2.4rem,5.2vw,4.4rem);line-height:1.22;margin:1rem 0 1.4rem;text-shadow:0 4px 0 rgba(36,67,29,.35)}
+.hero h1{font-family:var(--logo);font-weight:700;-webkit-text-stroke:2px currentColor;paint-order:stroke fill;font-size:clamp(2.4rem,5.2vw,4.4rem);line-height:1.22;margin:1rem 0 1.4rem;text-shadow:0 4px 0 rgba(36,67,29,.35)}
 .hero h1 em{display:block;font-style:normal;color:#fff}
 .hero p{max-width:30rem;font-size:1.15rem;opacity:.92;margin-bottom:2rem}
 .hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
@@ -165,7 +165,7 @@ section{padding:6rem 0}
 .sel span{background:var(--baunilha);border-radius:999px;padding:.35rem .5rem .35rem .9rem;font-weight:600;font-size:.88rem;display:inline-flex;gap:.4rem;align-items:center}
 .sel button{border:0;background:var(--musgo);color:var(--baunilha);width:20px;height:20px;border-radius:50%;cursor:pointer;line-height:1}
 .form .btn{width:100%;justify-content:center;margin-top:1.4rem}
-.quote h2,footer h2,.step h3{font-family:var(--logo);font-weight:400;line-height:1.25}.quote h2{color:var(--baunilha);font-size:clamp(2rem,4.2vw,3.2rem)}.quote h2 em{color:#fff;font-style:normal}footer h2{font-size:clamp(2rem,4.5vw,3.4rem)}.step h3{font-size:1.5rem}
+.quote h2,footer h2,.step h3{font-family:var(--logo);font-weight:700;line-height:1.25}.quote h2{color:var(--baunilha);font-size:clamp(2rem,4.2vw,3.2rem)}.quote h2 em{color:#fff;font-style:normal}footer h2{font-size:clamp(2rem,4.5vw,3.4rem)}.step h3{font-size:1.5rem}
 .quote p{opacity:.9;max-width:28rem}
 .mini-seal{width:130px;border-radius:50%;margin-top:2rem;animation:float 6s ease-in-out infinite}
 @media(max-width:860px){.quote-grid{grid-template-columns:1fr}}
