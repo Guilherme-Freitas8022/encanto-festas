@@ -251,3 +251,8 @@ footer small{opacity:.55}
   .nav-in ul a:active{background:var(--baunilha)}
   .nav-in ul a::after{display:none}
 }
+
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.brand span{font-family:var(--logo);font-size:1.6rem;color:var(--verde);line-height:1}
+@media(max-width:760px){.brand span{font-size:1.45rem}}
+@media(max-width:360px){.brand span{font-size:1.25rem}.nav-in .btn{padding:.5rem .8rem;font-size:.85rem}}
