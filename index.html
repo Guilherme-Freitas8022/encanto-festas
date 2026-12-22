@@ -57,7 +57,7 @@ nav{position:fixed;inset:40px 0 auto;z-index:50}
 .themes a:nth-child(3n){background:var(--musgo);color:var(--baunilha)}
 .themes a:hover{transform:rotate(-3deg) scale(1.06)}
 .ig-box{margin:2rem auto 0;max-width:520px;padding:1.2rem 1.6rem;border-radius:24px;background:rgba(255,242,195,.1);font-size:.95rem}
-.nav-in{width:min(1120px,92%);margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.55rem .6rem .55rem 1rem;border-radius:999px;background:rgba(253,237,221,.82);backdrop-filter:blur(14px);box-shadow:0 6px 30px rgba(36,67,29,.14)}
+.nav-in{width:min(1120px,92%);margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.55rem .6rem .55rem 1rem;border-radius:999px;background:rgba(253,237,221,.97);backdrop-filter:blur(14px);box-shadow:0 6px 30px rgba(36,67,29,.14)}
 .nav-in img{width:42px;height:42px;border-radius:50%}
 .nav-in ul{display:flex;gap:1.6rem;list-style:none;padding:0;font-weight:500;font-size:.95rem}
 .nav-in ul a{text-decoration:none;position:relative}
@@ -99,7 +99,38 @@ section{padding:6rem 0}
 .chips{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.6rem 0 2.2rem}
 .chip{padding:.55rem 1.1rem;border-radius:999px;border:2px solid var(--musgo);background:transparent;color:var(--musgo);font:600 .9rem var(--sans);cursor:pointer;transition:.2s}
 .chip.on,.chip:hover{background:var(--musgo);color:var(--baunilha)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.3rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;perspective:1200px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{transform-style:preserve-3d;will-change:transform}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,242,195,.7),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::after{opacity:1}
+.card:hover{transform:translateY(-8px)}
+
+/* progress + trail + confetti */
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--caramelo),var(--baunilha),var(--menta));z-index:80}
+.trail{position:fixed;pointer-events:none;z-index:90;width:14px;height:14px;color:var(--caramelo);animation:fade .8s forwards}
+@keyframes fade{to{opacity:0;transform:translateY(18px) rotate(120deg) scale(.2)}}
+#conf{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.btn-main{position:relative;overflow:hidden}
+.btn-main::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:shine 3.4s infinite}
+@keyframes shine{60%,100%{left:140%}}
+.hero h1 em{background:linear-gradient(90deg,#fff,var(--baunilha),#fff);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:grad 6s linear infinite}
+@keyframes grad{to{background-position:200% 0}}
+
+/* founder */
+.founder{background:var(--creme);overflow:hidden}
+.f-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:center}
+.f-photo{position:relative;width:min(380px,80%);justify-self:center;aspect-ratio:1}
+.f-photo::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(var(--verde),var(--baunilha),var(--caramelo),var(--menta),var(--verde));animation:spin 10s linear infinite}
+.f-photo::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:var(--creme)}
+.f-photo img{position:relative;z-index:2;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.f-badge{position:absolute;z-index:3;right:-14px;bottom:10px;background:var(--musgo);color:var(--baunilha);padding:.6rem 1.1rem;border-radius:999px;font-weight:700;font-size:.85rem;transform:rotate(5deg);box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.f-heart{position:absolute;z-index:3;left:-10px;top:12%;width:54px;height:54px;background:var(--baunilha);border-radius:50%;display:grid;place-items:center;font-size:1.6rem;animation:float 4s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.f-text blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.2;margin:1rem 0;border-left:5px solid var(--caramelo);padding-left:1.2rem}
+.f-sign{font-family:var(--script);font-size:3rem;color:var(--verde);line-height:1}
+@media(max-width:860px){.f-grid{grid-template-columns:1fr;text-align:center}.f-text blockquote{text-align:left}}
 .card{background:var(--card);border-radius:var(--r);padding:1.6rem;display:flex;flex-direction:column;gap:.5rem;box-shadow:0 1px 0 rgba(36,67,29,.08);transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .35s;position:relative;overflow:hidden}
 .card:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 22px 40px rgba(36,67,29,.14)}
 .card.hide{display:none}
@@ -189,14 +220,16 @@ footer small{opacity:.55}
   <symbol id="star" viewBox="0 0 48 48"><path d="M24 3 C26 16 32 22 45 24 C32 26 26 32 24 45 C22 32 16 26 3 24 C16 22 22 16 24 3Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></symbol>
 </svg>
 
+<div id="bar"></div>
 <div class="promo">✨ Datas de fim de semana acabam rápido. <a href="#orcamento">Garanta a sua →</a></div>
 <nav><div class="nav-in">
   <a href="#topo"><img src="assets/logo.jpg" alt="Encantô Festas"></a>
-  <ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#destaque">Destaque</a></li><li><a href="#como">Como pedir</a></li><li><a href="#faq">Dúvidas</a></li></ul>
+  <ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#destaque">Destaque</a></li><li><a href="#como">Como pedir</a></li><li><a href="#fundadora">Fundadora</a></li><li><a href="#faq">Dúvidas</a></li></ul>
   <a class="btn btn-dark" href="#orcamento">Reservar</a>
 </div></nav>
 
 <header class="hero" id="topo">
+  <canvas id="conf"></canvas>
   <div class="wrap hero-grid">
     <div>
       <span class="eyebrow">Locação para festas · 2026</span>
@@ -306,6 +339,24 @@ footer small{opacity:.55}
   </div>
 </section>
 
+<section class="founder" id="fundadora">
+  <div class="wrap f-grid">
+    <div class="f-photo rv">
+      <img src="assets/fundadora.jpg" alt="Raquel Freitas, fundadora da Encantô Festas">
+      <div class="f-heart">💚</div>
+      <div class="f-badge">Fundadora</div>
+    </div>
+    <div class="f-text rv">
+      <span class="eyebrow">Quem está por trás</span>
+      <h2>Feito com <em>carinho</em> por Raquel</h2>
+      <blockquote>Você cria a festa, a Encantô fornece os detalhes.</blockquote>
+      <p style="max-width:34rem;opacity:.88">A Encantô nasceu para deixar a mesa da sua festa mais bonita e a sua vida mais simples. Raquel Freitas cuida de cada peça e de cada pedido de perto, do primeiro "oi" no WhatsApp até a festa pronta.</p>
+      <div class="f-sign" style="margin-top:1.2rem">Raquel Freitas</div>
+      <a class="btn btn-dark" style="margin-top:1.4rem" href="https://wa.me/5524992146460" target="_blank" rel="noopener">Conversar com a Raquel</a>
+    </div>
+  </div>
+</section>
+
 <section id="faq">
   <div class="wrap" style="max-width:780px">
     <span class="eyebrow rv">Dúvidas</span>
@@ -393,6 +444,46 @@ $('#form').addEventListener('submit',e=>{
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');
 });
 render();
+
+// barra de progresso
+addEventListener('scroll',()=>{const h=document.documentElement;$('#bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const fine=matchMedia('(pointer:fine)').matches, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(fine&&!calm){
+  // rastro de brilhos
+  let last=0;
+  addEventListener('mousemove',e=>{
+    const n=Date.now(); if(n-last<70) return; last=n;
+    const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    s.setAttribute('class','trail'); s.style.left=e.clientX+'px'; s.style.top=e.clientY+'px';
+    s.style.color=['#C38F47','#FFF2C3','#56D786'][n%3];
+    s.innerHTML='<use href="#star"/>'; document.body.appendChild(s); setTimeout(()=>s.remove(),800);
+  });
+  // tilt 3D nos cards
+  document.querySelectorAll('.card').forEach(c=>{
+    c.addEventListener('mousemove',e=>{
+      const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      c.style.transform=`translateY(-8px) rotateY(${(x-.5)*10}deg) rotateX(${(.5-y)*10}deg)`;
+      c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');
+    });
+    c.addEventListener('mouseleave',()=>c.style.transform='');
+  });
+  // parallax do selo
+  const seal=document.querySelector('.seal');
+  addEventListener('mousemove',e=>{const x=(e.clientX/innerWidth-.5)*14,y=(e.clientY/innerHeight-.5)*14;seal.style.translate=`${x}px ${y}px`});
+}
+// confete no hero
+(()=>{
+  if(calm) return;
+  const cv=$('#conf'),ctx=cv.getContext('2d'),cols=['#FFF2C3','#56D786','#C38F47','#FBA3A0'];
+  let w,h,P=[];
+  const size=()=>{w=cv.width=cv.offsetWidth;h=cv.height=cv.offsetHeight};size();addEventListener('resize',size);
+  for(let i=0;i<38;i++)P.push({x:Math.random()*2000,y:Math.random()*900,r:2+Math.random()*4,v:.25+Math.random()*.6,c:cols[i%4],a:Math.random()*6});
+  (function loop(){
+    ctx.clearRect(0,0,w,h);
+    P.forEach(p=>{p.y+=p.v;p.a+=.02;p.x+=Math.sin(p.a)*.4;if(p.y>h)p.y=-10;ctx.globalAlpha=.55;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x%w,p.y,p.r,0,7);ctx.fill()});
+    requestAnimationFrame(loop);
+  })();
+})();
 
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
