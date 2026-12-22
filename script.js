@@ -100,3 +100,10 @@ if(fine&&!calm){
 
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+
+// menu do celular
+(()=>{const b=document.getElementById('burger'),u=document.querySelector('.nav-in ul');if(!b)return;
+const set=o=>{u.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
+b.addEventListener('click',()=>set(!u.classList.contains('open')));
+u.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+document.addEventListener('click',e=>{if(!e.target.closest('.nav-in'))set(false)});})();

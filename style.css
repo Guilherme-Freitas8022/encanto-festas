@@ -234,3 +234,20 @@ footer small{opacity:.55}
   .rv{transform:translateY(20px)}
 }
 @media(hover:none){.card:hover,.btn:hover{transform:none}.card::after{display:none}}
+
+/* menu hamburguer */
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--baunilha);cursor:pointer;flex-direction:column;gap:5px;align-items:center;justify-content:center;margin-left:.5rem}
+.burger i{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--musgo);transition:.3s}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){opacity:0}
+.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+@media(max-width:760px){
+  .burger{display:flex}
+  .nav-in{position:relative}
+  .nav-in .btn{margin-left:auto;padding:.55rem 1rem}
+  .nav-in ul{display:flex;flex-direction:column;gap:0;position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--creme);border-radius:26px;padding:.6rem;box-shadow:0 20px 40px rgba(36,67,29,.25);opacity:0;visibility:hidden;transform:translateY(-10px);transition:.25s}
+  .nav-in ul.open{opacity:1;visibility:visible;transform:none}
+  .nav-in ul a{display:block;padding:1rem 1.2rem;font-family:var(--logo);font-size:1.4rem;border-radius:18px}
+  .nav-in ul a:active{background:var(--baunilha)}
+  .nav-in ul a::after{display:none}
+}
