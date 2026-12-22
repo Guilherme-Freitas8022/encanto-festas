@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encantô Festas · Locação para festas</title>
+<meta name="description" content="Você cria a festa, a Encantô fornece os detalhes. Locação de painéis, boleiras, bandejas, peças decorativas, rechauds e docinhos.">
+<meta name="theme-color" content="#02874C">
+<meta property="og:title" content="Encantô Festas · Locação para festas">
+<meta property="og:description" content="Festa bonita sem complicação. Reserve pelo WhatsApp.">
+<meta property="og:image" content="assets/logo.jpg">
+<link rel="icon" href="assets/logo.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Encantô Festas","description":"Locação para festas: painéis, boleiras, bandejas, peças decorativas, rechauds e docinhos.","telephone":"+55 24 99214-6460","image":"assets/logo.jpg","sameAs":["https://www.instagram.com/encantofesta.2026"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Great+Vibes&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#02874C; --musgo:#24431D; --baunilha:#FFF2C3; --creme:#FDEDDD;
+  --brigadeiro:#873B02; --caramelo:#C38F47; --menta:#56D786; --rosa:#FBA3A0;
+  --card:#FFF8EC; --r:28px;
+  --serif:'Instrument Serif',serif; --script:'Great Vibes',cursive; --sans:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--creme);color:var(--musgo);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+.eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;font-weight:700;color:var(--brigadeiro)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02}
+h2{font-size:clamp(2.4rem,5vw,3.8rem);margin:.4rem 0 1rem}
+h2 em{color:var(--verde)}
+.script{font-family:var(--script);color:var(--verde);font-size:1.6em;line-height:.8}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.6rem;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:700 1rem var(--sans);transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.btn-main{background:var(--baunilha);color:var(--musgo);box-shadow:0 8px 0 #d9c88b}
+.btn-main:hover{box-shadow:0 11px 0 #d9c88b}
+.btn-dark{background:var(--musgo);color:var(--baunilha);box-shadow:0 8px 0 #12250e}
+.btn-ghost{background:transparent;color:var(--baunilha);box-shadow:inset 0 0 0 2px var(--baunilha)}
+.sparks{display:inline-block;width:42px;height:42px;vertical-align:middle}
+
+/* nav */
+.promo{position:fixed;top:0;left:0;right:0;z-index:55;background:var(--musgo);color:var(--baunilha);text-align:center;font-size:.82rem;font-weight:500;padding:.4rem 1rem}
+.promo a{font-weight:700;color:var(--baunilha)}
+nav{position:fixed;inset:40px 0 auto;z-index:50}
+.why{background:var(--card)}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;margin-top:2rem}
+.why-grid div{background:var(--creme);border-radius:var(--r);padding:1.6rem;transition:transform .3s}
+.why-grid div:hover{transform:translateY(-6px)}
+.why-grid b{font-size:2rem;display:block;margin-bottom:.4rem}
+.why-grid h3{font-size:1.6rem;margin-bottom:.3rem}
+.why-grid p{font-size:.95rem;opacity:.8}
+.themes{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.themes a{text-decoration:none;padding:.9rem 1.5rem;border-radius:999px;font-family:var(--serif);font-style:italic;font-size:1.5rem;background:var(--baunilha);transition:.25s}
+.themes a:nth-child(3n+2){background:var(--verde);color:var(--baunilha)}
+.themes a:nth-child(3n){background:var(--musgo);color:var(--baunilha)}
+.themes a:hover{transform:rotate(-3deg) scale(1.06)}
+.ig-box{margin:2rem auto 0;max-width:520px;padding:1.2rem 1.6rem;border-radius:24px;background:rgba(255,242,195,.1);font-size:.95rem}
+.nav-in{width:min(1120px,92%);margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.55rem .6rem .55rem 1rem;border-radius:999px;background:rgba(253,237,221,.82);backdrop-filter:blur(14px);box-shadow:0 6px 30px rgba(36,67,29,.14)}
+.nav-in img{width:42px;height:42px;border-radius:50%}
+.nav-in ul{display:flex;gap:1.6rem;list-style:none;padding:0;font-weight:500;font-size:.95rem}
+.nav-in ul a{text-decoration:none;position:relative}
+.nav-in ul a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--caramelo);transition:width .3s}
+.nav-in ul a:hover::after{width:100%}
+.nav-in .btn{padding:.6rem 1.2rem;font-size:.9rem;box-shadow:none}
+@media(max-width:760px){.nav-in ul{display:none}}
+
+/* hero */
+.hero{position:relative;background:var(--verde);color:var(--baunilha);padding:10rem 0 7rem;overflow:hidden;isolation:isolate}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;z-index:-1}
+.hero::before{width:620px;height:620px;right:-160px;top:-160px;background:radial-gradient(circle,rgba(86,215,134,.35),transparent 65%)}
+.hero::after{width:420px;height:420px;left:-140px;bottom:-140px;background:radial-gradient(circle,rgba(255,242,195,.18),transparent 65%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero .eyebrow{color:#bfe9c9}
+.hero h1{font-size:clamp(3rem,7.4vw,6rem);margin:1rem 0 1.4rem}
+.hero h1 em{display:block;color:#fff}
+.hero p{max-width:30rem;font-size:1.15rem;opacity:.92;margin-bottom:2rem}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+.seal{position:relative;justify-self:center;width:min(420px,80vw);animation:float 5s ease-in-out infinite}
+.seal img{border-radius:50%;box-shadow:0 30px 60px rgba(0,0,0,.28)}
+.seal .star{position:absolute;width:54px;color:var(--baunilha);animation:twinkle 2.4s infinite}
+.seal .s1{top:2%;right:-4%}.seal .s2{bottom:12%;left:-8%;width:38px;animation-delay:.8s}
+.tag{position:absolute;bottom:-10px;right:-18px;background:var(--baunilha);color:var(--musgo);padding:.6rem 1.1rem;border-radius:999px;font-weight:700;font-size:.88rem;transform:rotate(-6deg);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+@keyframes float{50%{transform:translateY(-14px) rotate(1.5deg)}}
+@keyframes twinkle{50%{transform:scale(.6) rotate(25deg);opacity:.5}}
+.wave{position:absolute;left:0;right:0;bottom:-1px;height:70px;color:var(--creme)}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.hero-cta{justify-content:center}.seal{order:-1;width:260px}}
+
+/* marquee */
+.marquee{background:var(--musgo);color:var(--baunilha);overflow:hidden;white-space:nowrap;padding:1rem 0;transform:rotate(-1.2deg);margin:-1.4rem -2% 0;position:relative;z-index:2}
+.marquee div{display:inline-block;animation:slide 28s linear infinite;font-family:var(--serif);font-style:italic;font-size:1.6rem}
+.marquee span{margin:0 1.4rem;color:var(--caramelo)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section{padding:6rem 0}
+
+/* catalog */
+.chips{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.6rem 0 2.2rem}
+.chip{padding:.55rem 1.1rem;border-radius:999px;border:2px solid var(--musgo);background:transparent;color:var(--musgo);font:600 .9rem var(--sans);cursor:pointer;transition:.2s}
+.chip.on,.chip:hover{background:var(--musgo);color:var(--baunilha)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.3rem}
+.card{background:var(--card);border-radius:var(--r);padding:1.6rem;display:flex;flex-direction:column;gap:.5rem;box-shadow:0 1px 0 rgba(36,67,29,.08);transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .35s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 22px 40px rgba(36,67,29,.14)}
+.card.hide{display:none}
+.card .ico{width:84px;height:84px;border-radius:24px;background:var(--baunilha);display:grid;place-items:center;margin-bottom:.6rem;transition:transform .4s}
+.card:hover .ico{transform:rotate(-8deg) scale(1.08)}
+.card .ico svg{width:52px;height:52px}
+.card h3{font-size:1.8rem}
+.card p{font-size:.95rem;opacity:.8;flex:1}
+.pill{align-self:flex-start;background:var(--baunilha);padding:.3rem .9rem;border-radius:999px;font-weight:700;font-size:.85rem;margin-top:.6rem}
+.add{margin-top:.8rem;background:var(--verde);color:#fff;border:0;border-radius:999px;padding:.7rem 1rem;font:700 .92rem var(--sans);cursor:pointer;transition:.2s}
+.add:hover{background:var(--musgo)}
+.add.in{background:var(--baunilha);color:var(--musgo);box-shadow:inset 0 0 0 2px var(--musgo)}
+
+/* featured */
+.featured{background:var(--card)}
+.feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.window{background:var(--card);border-radius:34px;padding:14px;box-shadow:0 0 0 2px #f1dfc8,0 30px 60px rgba(36,67,29,.18);transform:rotate(1.5deg);transition:transform .5s}
+.window:hover{transform:rotate(0) scale(1.02)}
+.dots{display:flex;gap:7px;padding:2px 6px 10px}
+.dots i{width:11px;height:11px;border-radius:50%;background:var(--musgo)}.dots i:nth-child(2){background:var(--brigadeiro)}.dots i:nth-child(3){background:var(--caramelo)}
+.window img{border-radius:22px;width:100%}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.6rem 0;list-style:none;padding:0}
+.specs li{background:var(--creme);padding:.8rem 1rem;border-radius:18px;font-weight:500;font-size:.95rem;display:flex;gap:.6rem;align-items:center}
+.price{display:inline-flex;align-items:stretch;border-radius:999px;overflow:hidden;box-shadow:0 0 0 2px var(--musgo);background:var(--baunilha);margin-bottom:1.4rem;max-width:100%}
+.price b{background:var(--musgo);color:var(--baunilha);padding:.5rem 1.6rem;font-size:2.4rem;font-weight:800;letter-spacing:-.02em}
+.price b small{font-size:1rem}.price b sup{font-size:1rem}
+.price span{padding:0 1.4rem;display:grid;place-items:center;font-weight:700;font-size:.9rem;text-align:left}
+@media(max-width:860px){.feat-grid{grid-template-columns:1fr}}
+
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.4rem;margin-top:2.4rem}
+.step{background:var(--musgo);color:var(--baunilha);border-radius:var(--r);padding:2rem 1.6rem;position:relative;counter-increment:s}
+.step::before{content:counter(s);font-family:var(--script);font-size:4.4rem;color:var(--caramelo);line-height:.8;display:block;margin-bottom:.8rem}
+.step h3{font-size:1.7rem;margin-bottom:.4rem}
+.step p{opacity:.85;font-size:.95rem}
+.step:nth-child(even){transform:translateY(24px);background:var(--verde)}
+@media(max-width:700px){.step:nth-child(even){transform:none}}
+
+/* quote */
+.quote{background:var(--verde);color:var(--baunilha);position:relative;overflow:hidden}
+.quote .eyebrow{color:#bfe9c9}
+.quote-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.form{background:var(--creme);color:var(--musgo);border-radius:34px;padding:2rem;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.form label{display:block;font-weight:700;font-size:.85rem;margin:1rem 0 .4rem}
+.form input,.form textarea{width:100%;padding:.85rem 1.1rem;border-radius:18px;border:2px solid #ecd8bd;background:#fff9ef;font:500 1rem var(--sans);color:var(--musgo)}
+.form input:focus,.form textarea:focus{outline:0;border-color:var(--verde)}
+.sel{display:flex;flex-wrap:wrap;gap:.5rem;min-height:2.4rem}
+.sel em{font-style:normal;opacity:.6;font-size:.92rem}
+.sel span{background:var(--baunilha);border-radius:999px;padding:.35rem .5rem .35rem .9rem;font-weight:600;font-size:.88rem;display:inline-flex;gap:.4rem;align-items:center}
+.sel button{border:0;background:var(--musgo);color:var(--baunilha);width:20px;height:20px;border-radius:50%;cursor:pointer;line-height:1}
+.form .btn{width:100%;justify-content:center;margin-top:1.4rem}
+.quote h2{color:var(--baunilha)}.quote h2 em{color:#fff}
+.quote p{opacity:.9;max-width:28rem}
+.mini-seal{width:130px;border-radius:50%;margin-top:2rem;animation:float 6s ease-in-out infinite}
+@media(max-width:860px){.quote-grid{grid-template-columns:1fr}}
+
+/* faq */
+details{background:var(--card);border-radius:22px;padding:1.2rem 1.5rem;margin-bottom:.8rem;cursor:pointer}
+summary{font-family:var(--serif);font-size:1.5rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--sans);width:34px;height:34px;border-radius:50%;background:var(--baunilha);display:grid;place-items:center;font-weight:700;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding-top:.6rem;opacity:.85}
+
+/* footer */
+footer{background:var(--musgo);color:var(--baunilha);text-align:center;padding:5rem 0 2.5rem}
+footer h2{color:var(--baunilha)}
+footer .row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin:1.6rem 0 3rem}
+footer small{opacity:.55}
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .3s;animation:pulse 2.6s infinite}
+.fab:hover{transform:scale(1.1) rotate(-8deg)}
+.fab svg{width:32px;fill:#fff}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5),0 10px 30px rgba(0,0,0,.3)}70%,100%{box-shadow:0 0 0 22px rgba(37,211,102,0),0 10px 30px rgba(0,0,0,.3)}}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,120px);background:var(--musgo);color:var(--baunilha);padding:.8rem 1.4rem;border-radius:999px;font-weight:600;z-index:70;transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.toast.show{transform:translate(-50%,0)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="spark" viewBox="0 0 48 48"><g stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M8 22 L18 26"/><path d="M14 8 L22 16"/><path d="M30 4 L32 14"/></g></symbol>
+  <symbol id="star" viewBox="0 0 48 48"><path d="M24 3 C26 16 32 22 45 24 C32 26 26 32 24 45 C22 32 16 26 3 24 C16 22 22 16 24 3Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="promo">✨ Datas de fim de semana acabam rápido. <a href="#orcamento">Garanta a sua →</a></div>
+<nav><div class="nav-in">
+  <a href="#topo"><img src="assets/logo.jpg" alt="Encantô Festas"></a>
+  <ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#destaque">Destaque</a></li><li><a href="#como">Como pedir</a></li><li><a href="#faq">Dúvidas</a></li></ul>
+  <a class="btn btn-dark" href="#orcamento">Reservar</a>
+</div></nav>
+
+<header class="hero" id="topo">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Locação para festas · 2026</span>
+      <h1>Você cria a festa, <em>a Encantô fornece os detalhes.</em></h1>
+      <p>Painéis, boleiras, bandejas, peças decorativas, rechauds e docinhos. Festa bonita sem complicação.</p>
+      <div class="hero-cta">
+        <a class="btn btn-main" href="#orcamento">Montar meu pedido ✨</a>
+        <a class="btn btn-ghost" href="#catalogo">Ver o catálogo</a>
+      </div>
+    </div>
+    <div class="seal">
+      <img src="assets/logo.jpg" alt="Selo Encantô Festas: docinho mascote piscando e apontando" width="420" height="420">
+      <svg class="star s1"><use href="#star"/></svg><svg class="star s2"><use href="#star"/></svg>
+      <div class="tag">Reserve pelo WhatsApp</div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="currentColor" d="M0 40 Q180 0 360 30 T720 30 T1080 30 T1440 20 V70 H0Z"/></svg>
+</header>
+
+<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="why">
+  <div class="wrap">
+    <span class="eyebrow rv">Por que a Encantô</span>
+    <h2 class="rv">Festa bonita, <em>sem complicação</em></h2>
+    <div class="why-grid">
+      <div class="rv"><b>🎀</b><h3>Tudo para a mesa</h3><p>Painel, boleira, bandejas e rechaud no mesmo lugar. Um pedido só.</p></div>
+      <div class="rv"><b>💬</b><h3>Atendimento direto</h3><p>Reserva simples pelo WhatsApp, com resposta rápida.</p></div>
+      <div class="rv"><b>🎨</b><h3>Combina com seu tema</h3><p>Você traz a ideia, a gente entrega os detalhes na medida.</p></div>
+      <div class="rv"><b>✨</b><h3>Peças bem cuidadas</h3><p>Itens reais, limpos e prontos para aparecer nas fotos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="catalogo">
+  <div class="wrap">
+    <span class="eyebrow rv">Catálogo</span>
+    <h2 class="rv">Tudo para a <em>mesa</em> ficar encantadora</h2>
+    <p class="rv" style="max-width:34rem;opacity:.85">Toque em “Adicionar” para montar seu pedido e enviar direto no WhatsApp.</p>
+    <div class="chips rv" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="featured" id="destaque">
+  <div class="wrap feat-grid">
+    <div class="window rv"><div class="dots"><i></i><i></i><i></i></div><img src="assets/rechaud.jpg" alt="Rechaud elétrico com 3 cubas" loading="lazy"></div>
+    <div class="rv">
+      <span class="eyebrow">Destaque da semana</span>
+      <h2><span class="script">Aluguel de</span><br>Rechaud Elétrico</h2>
+      <p style="max-width:30rem"><b>3 cubas</b> para manter a comida do seu evento sempre quentinha.</p>
+      <ul class="specs">
+        <li>💧 Não necessita de água</li><li>🌡️ Controle individual de temperatura</li>
+        <li>🍽️ Suporte para tampas</li><li>🔌 127 V</li>
+      </ul>
+      <div class="price"><b><small>R$</small> 70<sup>,00</sup></b><span>por locação</span></div><br>
+      <button class="btn btn-dark" data-add="Rechaud Elétrico 3 cubas">Adicionar ao pedido</button>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <span class="eyebrow rv">Passo a passo</span>
+    <h2 class="rv">Como pedir a nossa <em>Festa na Mesa?</em></h2>
+    <div class="steps">
+      <div class="step rv"><h3>Escolha</h3><p>Navegue pelo catálogo e adicione o que combina com o tema da sua festa.</p></div>
+      <div class="step rv"><h3>Envie</h3><p>Informe a data e o local. O pedido já vai pronto para o nosso WhatsApp.</p></div>
+      <div class="step rv"><h3>Confirme</h3><p>Respondemos com disponibilidade e valores. Reserva garantida.</p></div>
+      <div class="step rv"><h3>Aproveite</h3><p>Você cria a festa, a gente cuida dos detalhes. É só curtir!</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="why" style="background:var(--creme)">
+  <div class="wrap">
+    <span class="eyebrow rv">Temas</span>
+    <h2 class="rv">Qual é a <em>festa</em> da vez?</h2>
+    <p class="rv" style="opacity:.85">Alguns temas que já passaram pela Encantô. Veja as fotos reais no Instagram.</p>
+    <div class="themes rv">
+      <a href="https://www.instagram.com/encantofesta.2026" target="_blank" rel="noopener">Futebol</a>
+      <a href="https://www.instagram.com/encantofesta.2026" target="_blank" rel="noopener">Patrulha Canina</a>
+      <a href="https://www.instagram.com/encantofesta.2026" target="_blank" rel="noopener">Batizado</a>
+      <a href="https://www.instagram.com/encantofesta.2026" target="_blank" rel="noopener">Aniversário infantil</a>
+      <a href="https://www.instagram.com/encantofesta.2026" target="_blank" rel="noopener">Chá de bebê</a>
+      <a href="https://www.instagram.com/encantofesta.2026" target="_blank" rel="noopener">Seu tema aqui ✨</a>
+    </div>
+  </div>
+</section>
+
+<section class="quote" id="orcamento">
+  <div class="wrap quote-grid">
+    <div class="rv">
+      <span class="eyebrow">Orçamento</span>
+      <h2>Monte seu pedido <em>em 1 minuto</em></h2>
+      <p>Os itens escolhidos no catálogo aparecem ao lado. Complete a data e envie, a resposta vem pelo WhatsApp.</p>
+      <img class="mini-seal" src="assets/logo.jpg" alt="" loading="lazy">
+    </div>
+    <form class="form rv" id="form">
+      <label>Itens escolhidos</label>
+      <div class="sel" id="sel"></div>
+      <label for="nome">Seu nome</label><input id="nome" placeholder="Como podemos te chamar?" autocomplete="name">
+      <label for="data">Data da festa</label><input id="data" type="date">
+      <label for="obs">Tema ou observações</label><textarea id="obs" rows="3" placeholder="Ex.: Futebol, 14 anos, 40 convidados"></textarea>
+      <button class="btn btn-dark" type="submit">Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap" style="max-width:780px">
+    <span class="eyebrow rv">Dúvidas</span>
+    <h2 class="rv">Perguntas <em>frequentes</em></h2>
+    <div class="rv">
+      <details><summary>Como funciona a locação?</summary><p>Você escolhe os itens e a data, confirmamos a disponibilidade pelo WhatsApp e combinamos retirada ou entrega.</p></details>
+      <details><summary>Preciso reservar com antecedência?</summary><p>Sim, quanto antes melhor, principalmente em fins de semana e datas comemorativas.</p></details>
+      <details><summary>Vocês também vendem docinhos?</summary><p>Sim! Além da locação, temos docinhos para completar a mesa.</p></details>
+      <details><summary>Qual a forma de pagamento?</summary><p>Combinamos os detalhes no atendimento pelo WhatsApp.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2>Cada detalhe <em style="font-style:italic">faz a festa.</em></h2>
+    <div class="row">
+      <a class="btn btn-main" href="https://wa.me/5524992146460" target="_blank" rel="noopener">WhatsApp (24) 99214-6460</a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/encantofesta.2026" target="_blank" rel="noopener">@encantofesta.2026</a>
+    </div>
+    <small>Encantô Festas · Locação para festas · 2026 · Site demonstrativo</small>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/5524992146460" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.8 1.5 5.9 1.5 6.9 0 12.5-5.6 12.5-12.5S22.900 3 16 3zm6.500 17.700c-.3.800-1.700 1.500-2.300 1.600-.6.100-1.300.1-2.100-.1-.5-.2-1.200-.4-2-.8-3.500-1.500-5.800-5-6-5.300-.2-.2-1.400-1.900-1.400-3.600s.9-2.600 1.200-2.900c.3-.3.700-.4.900-.4h.7c.2 0 .5-.1.800.6.300.7 1 2.500 1.100 2.700.1.200.1.400 0 .6-.1.200-.2.400-.4.600l-.6.700c-.2.200-.4.400-.2.800.2.400 1 1.600 2.100 2.600 1.400 1.200 2.600 1.600 3 1.800.4.200.6.100.8-.1.200-.3.900-1.100 1.100-1.500.3-.4.500-.3.900-.2.300.1 2.200 1 2.600 1.200.4.200.6.300.7.400.1.200.1.900-.2 1.700z"/></svg></a>
+<div class="toast" id="toast"></div>
+
+<script>
+const WA = '5524992146460';
+const ic = {
+  painel:'<svg viewBox="0 0 64 64"><circle cx="32" cy="30" r="22" fill="#02874C"/><circle cx="32" cy="30" r="22" fill="none" stroke="#C38F47" stroke-width="3"/><path d="M20 38 Q32 24 44 38" stroke="#FFF2C3" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M24 56h16" stroke="#24431D" stroke-width="4" stroke-linecap="round"/></svg>',
+  boleira:'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="22" rx="18" ry="6" fill="#FBA3A0" stroke="#873B02" stroke-width="3"/><rect x="14" y="22" width="36" height="12" fill="#FFF8EC" stroke="#873B02" stroke-width="3"/><path d="M32 40v14M20 56h24" stroke="#C38F47" stroke-width="5" stroke-linecap="round"/><ellipse cx="32" cy="38" rx="22" ry="5" fill="#56D786" stroke="#24431D" stroke-width="3"/></svg>',
+  bandeja:'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="40" rx="26" ry="9" fill="#02874C"/><circle cx="20" cy="34" r="6" fill="#873B02"/><circle cx="32" cy="32" r="6" fill="#873B02"/><circle cx="44" cy="34" r="6" fill="#873B02"/><ellipse cx="32" cy="42" rx="26" ry="9" fill="none" stroke="#24431D" stroke-width="3"/></svg>',
+  decor:'<svg viewBox="0 0 64 64"><circle cx="32" cy="22" r="14" fill="#56D786" stroke="#24431D" stroke-width="3"/><path d="M22 38h20l-4 18H26z" fill="#02874C" stroke="#24431D" stroke-width="3" stroke-linejoin="round"/></svg>',
+  rechaud:'<svg viewBox="0 0 64 64"><rect x="6" y="38" width="52" height="16" rx="8" fill="#24431D"/><ellipse cx="18" cy="36" rx="9" ry="4" fill="#C38F47"/><ellipse cx="32" cy="36" rx="9" ry="4" fill="#FFF2C3" stroke="#C38F47" stroke-width="2"/><ellipse cx="46" cy="36" rx="9" ry="4" fill="#C38F47"/><circle cx="18" cy="46" r="3" fill="#FFF2C3"/><circle cx="32" cy="46" r="3" fill="#FFF2C3"/><circle cx="46" cy="46" r="3" fill="#FFF2C3"/><path d="M12 28a7 7 0 0114 0M25 28a7 7 0 0114 0M39 28a7 7 0 0114 0" stroke="#24431D" stroke-width="2.500" fill="none"/></svg>',
+  docinho:'<svg viewBox="0 0 64 64"><circle cx="32" cy="26" r="16" fill="#fff" stroke="#E9B070" stroke-width="3"/><path d="M22 20l5 2M34 16l4 4M28 30l5-2M38 30l3 4" stroke="#FBA3A0" stroke-width="3" stroke-linecap="round"/><path d="M18 34l4 20h20l4-20z" fill="#56D786" stroke="#873B02" stroke-width="3" stroke-linejoin="round"/></svg>'
+};
+const items = [
+  {c:'Painéis',n:'Painel redondo',d:'O protagonista da mesa. Escolha o tema e a gente combina o resto.',i:'painel',p:'Consulte'},
+  {c:'Boleiras',n:'Boleiras',d:'Altura e charme para o bolo brilhar na mesa principal.',i:'boleira',p:'Consulte'},
+  {c:'Bandejas',n:'Bandejas e suportes',d:'Organizam docinhos e salgados com elegância.',i:'bandeja',p:'Consulte'},
+  {c:'Decoração',n:'Peças decorativas',d:'Vasos, plantas e detalhes que fecham o cenário.',i:'decor',p:'Consulte'},
+  {c:'Rechauds',n:'Rechaud Elétrico 3 cubas',d:'Comida quentinha o evento todo. 127 V, sem água.',i:'rechaud',p:'R$ 70,00'},
+  {c:'Docinhos',n:'Docinhos',d:'Brigadeiros, beijinhos e mais para completar a mesa.',i:'docinho',p:'Consulte'}
+];
+const cats = ['Todos',...new Set(items.map(x=>x.c))];
+const sel = new Set();
+const $ = s=>document.querySelector(s);
+
+$('#mq').innerHTML = Array(2).fill(['Painéis','Boleiras','Bandejas','Peças decorativas','Rechauds','Docinhos'].map(t=>t+' <span>✦</span>').join('')).join('').repeat(2);
+
+$('#chips').innerHTML = cats.map((c,i)=>`<button class="chip${i?'':' on'}" data-c="${c}">${c}</button>`).join('');
+$('#grid').innerHTML = items.map(x=>`
+  <article class="card rv" data-c="${x.c}">
+    <div class="ico">${ic[x.i]}</div><h3>${x.n}</h3><p>${x.d}</p>
+    <span class="pill">${x.p}</span>
+    <button class="add" data-add="${x.n}">Adicionar</button>
+  </article>`).join('');
+
+$('#chips').addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b) return;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));
+  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',b.dataset.c!=='Todos'&&c.dataset.c!==b.dataset.c));
+});
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)}
+function render(){
+  $('#sel').innerHTML = sel.size ? [...sel].map(n=>`<span>${n}<button type="button" data-rm="${n}" aria-label="Remover">×</button></span>`).join('') : '<em>Nenhum item ainda. Escolha no catálogo ↑</em>';
+  document.querySelectorAll('[data-add]').forEach(b=>{
+    if(!b.classList.contains('add')) return;
+    const on=sel.has(b.dataset.add); b.classList.toggle('in',on); b.textContent=on?'✓ No pedido':'Adicionar';
+  });
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]'); const r=e.target.closest('[data-rm]');
+  if(a){const n=a.dataset.add; if(sel.has(n)){sel.delete(n)}else{sel.add(n);toast('Adicionado: '+n)} render()}
+  if(r){sel.delete(r.dataset.rm);render()}
+});
+$('#data').min=new Date().toISOString().split('T')[0];
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nome=$('#nome').value.trim(), d=$('#data').value, o=$('#obs').value.trim();
+  const dt=d?d.split('-').reverse().join('/'):'a combinar';
+  const msg=`Olá, Encantô! ${nome?'Sou '+nome+'. ':''}Quero reservar para a data ${dt}.\n\nItens: ${sel.size?[...sel].join(', '):'ainda não escolhi, preciso de ajuda'}${o?'\n\nObs.: '+o:''}`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');
+});
+render();
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+</script>
+</body>
+</html>
