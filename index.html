@@ -6,7 +6,7 @@
 <title>Encantô Festas · Locação para festas</title>
 <meta name="description" content="Você cria a festa, a Encantô fornece os detalhes. Locação de painéis, boleiras, bandejas, peças decorativas, rechauds e docinhos.">
 <meta http-equiv="Cache-Control" content="no-cache">
-<script>(function(){var V='7';fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&!sessionStorage.getItem('rl')){sessionStorage.setItem('rl','1');location.replace(location.pathname+'?v='+t+location.hash)}}).catch(function(){})})();</script>
+<script>(function(){var V='9';fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){t=t.trim();if(t&&t!==V&&!sessionStorage.getItem('rl')){sessionStorage.setItem('rl','1');location.replace(location.pathname+'?v='+t+location.hash)}}).catch(function(){})})();</script>
 <meta name="theme-color" content="#02874C">
 <meta property="og:title" content="Encantô Festas · Locação para festas">
 <meta property="og:description" content="Festa bonita sem complicação. Reserve pelo WhatsApp.">
@@ -14,8 +14,8 @@
 <link rel="icon" href="assets/logo.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Encantô Festas","description":"Locação para festas: painéis, boleiras, bandejas, peças decorativas, rechauds e docinhos.","telephone":"+55 24 99214-6460","image":"assets/logo.jpg","sameAs":["https://www.instagram.com/encantofesta.2026"]}</script>
 <link rel="preload" href="assets/fonts/Lobster.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=7">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="fonts.css?v=9">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -29,7 +29,7 @@
 <nav><div class="nav-in">
   <a class="brand" href="#topo"><img src="assets/logo.jpg" alt="Encantô Festas"><span>Encantô</span></a>
   <ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#destaque">Destaque</a></li><li><a href="#como">Como pedir</a></li><li><a href="#fundadora">Fundadora</a></li><li><a href="#faq">Dúvidas</a></li></ul>
-  <a class="btn btn-dark" href="#orcamento">Reservar</a>
+  <a class="btn btn-dark" href="#orcamento">Reservar <span class="cnt" id="navcnt" hidden></span></a>
   <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i><i></i></button>
 </div></nav>
 
@@ -124,24 +124,45 @@
 
 <section class="quote" id="orcamento">
   <div class="wrap quote-grid">
-    <div class="rv">
-      <span class="eyebrow">Orçamento</span>
-      <h2>Monte seu pedido <em>em 1 minuto</em></h2>
-      <p>Os itens escolhidos no catálogo aparecem ao lado. Complete a data e envie, a resposta vem pelo WhatsApp.</p>
-      <ul class="perks">
-        <li><b>1</b> Escolha os itens no catálogo</li>
-        <li><b>2</b> Informe a data da festa</li>
-        <li><b>3</b> Envie e receba a confirmação</li>
-      </ul>
-      <a class="call" href="https://wa.me/5524992146460" target="_blank" rel="noopener"><span>Prefere falar direto?</span><b>(24) 99214-6460</b></a>
+    <div class="q-left">
+      <span class="eyebrow rv">Orçamento</span>
+      <h2 class="rv">Monte seu pedido <em>em 1 minuto</em></h2>
+      <p class="rv">Escolha os itens, conte da sua festa e veja ao lado a mensagem pronta. É só enviar pelo WhatsApp.</p>
+      <div class="chat rv" aria-live="polite">
+        <div class="chat-top"><img src="assets/logo.jpg" alt=""><div><b>Encantô Festas</b><small>mensagem que vai ser enviada</small></div></div>
+        <div class="chat-body"><div class="bubble" id="preview"></div></div>
+      </div>
+      <a class="call rv" href="https://wa.me/5524992146460" target="_blank" rel="noopener"><span>Prefere falar direto?</span><b>(24) 99214-6460</b></a>
     </div>
-    <form class="form rv" id="form">
-      <label>Itens escolhidos</label>
-      <div class="sel" id="sel"></div>
-      <label for="nome">Seu nome</label><input id="nome" placeholder="Como podemos te chamar?" autocomplete="name">
-      <label for="data">Data da festa</label><input id="data" type="date">
-      <label for="obs">Tema ou observações</label><textarea id="obs" rows="3" placeholder="Ex.: Futebol, 14 anos, 40 convidados"></textarea>
-      <button class="btn btn-dark" type="submit">Enviar pelo WhatsApp</button>
+    <form class="form rv" id="form" novalidate>
+      <div class="prog"><i id="prog"></i></div>
+      <div class="blk">
+        <h3><b>1</b> Seus itens <em id="cnt"></em></h3>
+        <div id="cart" class="cart"></div>
+        <div class="quick" id="quick"></div>
+      </div>
+      <div class="blk">
+        <h3><b>2</b> Sobre a festa</h3>
+        <div class="opts" id="tipos"><button type="button" class="opt on" data-tipo="Aniversário">🎂 Aniversário</button><button type="button" class="opt" data-tipo="Batizado">🕊️ Batizado</button><button type="button" class="opt" data-tipo="Chá de bebê">🍼 Chá de bebê</button><button type="button" class="opt" data-tipo="Casamento">💍 Casamento</button><button type="button" class="opt" data-tipo="Outro">✨ Outro</button></div>
+        <div class="row2">
+          <div><label for="data">Data da festa</label><input id="data" type="date"></div>
+          <div><label>Convidados</label><div class="qty"><button type="button" data-conv="-5" aria-label="Menos convidados">−</button><output id="conv">30</output><button type="button" data-conv="5" aria-label="Mais convidados">+</button></div></div>
+        </div>
+        <label>Como prefere receber?</label>
+        <div class="seg" id="ent"><button type="button" class="on" data-ent="retirar">🏠 Retirar com a gente</button><button type="button" data-ent="entrega">🚚 Receber no local</button></div>
+        <div id="localbox" hidden><label for="local">Bairro ou endereço</label><input id="local" placeholder="Ex.: Centro" autocomplete="street-address"></div>
+        <label for="obs">Tema e observações</label>
+        <div class="tags"><button type="button" class="tg" data-tag="Futebol">+ Futebol</button><button type="button" class="tg" data-tag="Princesas">+ Princesas</button><button type="button" class="tg" data-tag="Patrulha Canina">+ Patrulha Canina</button><button type="button" class="tg" data-tag="Cores neutras">+ Cores neutras</button><button type="button" class="tg" data-tag="Rústico">+ Rústico</button><button type="button" class="tg" data-tag="Dourado">+ Dourado</button></div>
+        <textarea id="obs" rows="3" maxlength="300" placeholder="Conte o tema, as cores ou qualquer detalhe"></textarea>
+        <small class="count"><span id="oc">0</span>/300</small>
+      </div>
+      <div class="blk">
+        <h3><b>3</b> Seus dados</h3>
+        <label for="nome">Seu nome</label><input id="nome" placeholder="Como podemos te chamar?" autocomplete="name">
+      </div>
+      <div class="total"><span>Valor estimado</span><b id="total">—</b></div>
+      <small class="hint" id="hint"></small>
+      <button class="btn btn-dark" type="submit" id="send">Enviar pelo WhatsApp</button>
     </form>
   </div>
 </section>
@@ -192,6 +213,6 @@
 <a class="fab" href="https://wa.me/5524992146460" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.8 1.5 5.9 1.5 6.9 0 12.5-5.6 12.5-12.5S22.900 3 16 3zm6.500 17.700c-.3.800-1.700 1.500-2.300 1.600-.6.100-1.300.1-2.100-.1-.5-.2-1.200-.4-2-.8-3.500-1.500-5.800-5-6-5.300-.2-.2-1.400-1.900-1.400-3.600s.9-2.600 1.200-2.900c.3-.3.700-.4.900-.4h.7c.2 0 .5-.1.800.6.300.7 1 2.500 1.100 2.700.1.200.1.400 0 .6-.1.200-.2.400-.4.600l-.6.700c-.2.200-.4.400-.2.800.2.400 1 1.600 2.100 2.600 1.400 1.200 2.600 1.600 3 1.800.4.200.6.100.8-.1.200-.3.900-1.100 1.100-1.500.3-.4.500-.3.900-.2.300.1 2.200 1 2.600 1.200.4.200.6.300.7.400.1.200.1.900-.2 1.700z"/></svg></a>
 <div class="toast" id="toast"></div>
 
-<script src="script.js?v=7"></script>
+<script src="script.js?v=9"></script>
 </body>
 </html>

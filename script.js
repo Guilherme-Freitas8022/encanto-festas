@@ -16,7 +16,10 @@ const items = [
   {c:'Docinhos',n:'Docinhos',d:'Brigadeiros, beijinhos e mais para completar a mesa.',i:'docinho',p:'Consulte'}
 ];
 const cats = ['Todos',...new Set(items.map(x=>x.c))];
-const sel = new Set();
+const PRICE={'Rechaud Elétrico 3 cubas':70};
+const money=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2});
+let cart=new Map();try{cart=new Map(JSON.parse(localStorage.getItem('enc_cart')||'[]'))}catch(e){}
+const st={tipo:'Aniversário',conv:30,ent:'retirar'};
 const $ = s=>document.querySelector(s);
 
 $('#mq').innerHTML = Array(2).fill(['Painéis','Boleiras','Bandejas','Peças decorativas','Rechauds','Docinhos'].map(t=>t+' <span>✦</span>').join('')).join('').repeat(2);
@@ -36,25 +39,55 @@ $('#chips').addEventListener('click',e=>{
 });
 
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)}
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function buildMsg(){
+  const nome=$('#nome').value.trim(),d=$('#data').value,o=$('#obs').value.trim(),loc=$('#local').value.trim();
+  let dt='a combinar';
+  if(d){const [y,m,dd]=d.split('-').map(Number);const dow=new Date(y,m-1,dd).toLocaleDateString('pt-BR',{weekday:'long'});dt=dow+', '+String(dd).padStart(2,'0')+'/'+String(m).padStart(2,'0')+'/'+y}
+  let total=0,extra=false;
+  const lines=[...cart].map(([n,q])=>{const p=PRICE[n];if(p){total+=p*q;return `• ${q}x ${n} (${money(p*q)})`}extra=true;return `• ${q}x ${n}`});
+  const L=['Olá, Encantô! 👋','Quero fazer uma reserva:','',
+    `📅 *Data:* ${dt}`,
+    `🎉 *Festa:* ${st.tipo} · ${st.conv} convidados`];
+  if(o)L.push(`🎨 *Tema:* ${o}`);
+  L.push('','🛍️ *Itens:*',...(lines.length?lines:['• Ainda não escolhi, preciso de ajuda']));
+  if(total)L.push('',`💰 *Estimativa:* ${money(total)}${extra?' + itens sob consulta':''}`);
+  L.push('',`🚚 *Recebimento:* ${st.ent==='entrega'?'Receber no local'+(loc?' ('+loc+')':''):'Retirar na Encantô'}`);
+  L.push(`👤 *Nome:* ${nome||'(preencher)'}`,'','Aguardo a confirmação. Obrigado(a)! 💚');
+  return {text:L.join('\n'),total,extra};
+}
 function render(){
-  $('#sel').innerHTML = sel.size ? [...sel].map(n=>`<span>${n}<button type="button" data-rm="${n}" aria-label="Remover">×</button></span>`).join('') : '<em>Nenhum item ainda. Escolha no catálogo ↑</em>';
-  document.querySelectorAll('[data-add]').forEach(b=>{
-    if(!b.classList.contains('add')) return;
-    const on=sel.has(b.dataset.add); b.classList.toggle('in',on); b.textContent=on?'✓ No pedido':'Adicionar';
-  });
+  localStorage.setItem('enc_cart',JSON.stringify([...cart]));
+  const n=[...cart.values()].reduce((a,b)=>a+b,0);
+  $('#cnt').textContent=n?`(${n})`:'';
+  const nc=$('#navcnt');nc.hidden=!n;nc.textContent=n;
+  $('#cart').innerHTML=cart.size?[...cart].map(([name,q])=>`<div class="ci"><span>${esc(name)}${PRICE[name]?`<small>${money(PRICE[name]*q)}</small>`:'<small>sob consulta</small>'}</span><div class="qty"><button type="button" data-q="-1" data-n="${esc(name)}" aria-label="Diminuir">−</button><output>${q}</output><button type="button" data-q="1" data-n="${esc(name)}" aria-label="Aumentar">+</button></div></div>`).join(''):'<div class="empty">Seu pedido está vazio. Toque num item abaixo ou <a href="#catalogo">veja o catálogo</a>.</div>';
+  $('#quick').innerHTML=items.filter(x=>!cart.has(x.n)).map(x=>`<button type="button" class="tg" data-add="${esc(x.n)}">+ ${esc(x.n)}</button>`).join('');
+  document.querySelectorAll('.add').forEach(b=>{const on=cart.has(b.dataset.add);b.classList.toggle('in',on);b.textContent=on?'✓ No pedido':'Adicionar'});
+  const m=buildMsg();
+  $('#preview').innerHTML=esc(m.text).replace(/\*([^*\n]+)\*/g,'<b>$1</b>');
+  $('#total').textContent=m.total?money(m.total)+(m.extra?' + itens sob consulta':''):(cart.size?'Sob consulta':'—');
+  const ok=[cart.size>0,!!$('#data').value,!!$('#nome').value.trim()];
+  $('#prog').style.width=(ok.filter(Boolean).length/3*100)+'%';
+  const miss=[!ok[0]&&'escolha um item',!ok[1]&&'informe a data',!ok[2]&&'digite seu nome'].filter(Boolean);
+  $('#hint').textContent=miss.length?'Falta: '+miss.join(', ')+'.':'Tudo pronto! 🎉';
+  $('#oc').textContent=$('#obs').value.length;
 }
 document.addEventListener('click',e=>{
-  const a=e.target.closest('[data-add]'); const r=e.target.closest('[data-rm]');
-  if(a){const n=a.dataset.add; if(sel.has(n)){sel.delete(n)}else{sel.add(n);toast('Adicionado: '+n)} render()}
-  if(r){sel.delete(r.dataset.rm);render()}
+  const a=e.target.closest('[data-add]'),q=e.target.closest('[data-q]');
+  if(a){const n=a.dataset.add;if(a.classList.contains('add')&&cart.has(n)){cart.delete(n)}else if(!cart.has(n)){cart.set(n,1);toast('Adicionado: '+n)}render()}
+  if(q){const n=q.dataset.n,v=(cart.get(n)||1)+Number(q.dataset.q);if(v<1)cart.delete(n);else cart.set(n,Math.min(v,20));render()}
+  const t=e.target.closest('[data-tipo]');if(t){st.tipo=t.dataset.tipo;document.querySelectorAll('[data-tipo]').forEach(b=>b.classList.toggle('on',b===t));render()}
+  const c=e.target.closest('[data-conv]');if(c){st.conv=Math.min(500,Math.max(5,st.conv+Number(c.dataset.conv)));$('#conv').textContent=st.conv;render()}
+  const en=e.target.closest('[data-ent]');if(en){st.ent=en.dataset.ent;document.querySelectorAll('[data-ent]').forEach(b=>b.classList.toggle('on',b===en));$('#localbox').hidden=st.ent!=='entrega';render()}
+  const tg=e.target.closest('[data-tag]');if(tg){const o=$('#obs'),t=tg.dataset.tag;if(!o.value.includes(t))o.value=(o.value?o.value+', ':'')+t;render()}
 });
 $('#data').min=new Date().toISOString().split('T')[0];
+$('#form').addEventListener('input',render);
 $('#form').addEventListener('submit',e=>{
   e.preventDefault();
-  const nome=$('#nome').value.trim(), d=$('#data').value, o=$('#obs').value.trim();
-  const dt=d?d.split('-').reverse().join('/'):'a combinar';
-  const msg=`Olá, Encantô! ${nome?'Sou '+nome+'. ':''}Quero reservar para a data ${dt}.\n\nItens: ${sel.size?[...sel].join(', '):'ainda não escolhi, preciso de ajuda'}${o?'\n\nObs.: '+o:''}`;
-  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');
+  if(!$('#nome').value.trim()||!$('#data').value){$('#hint').textContent='Preencha a data e seu nome para enviar.';(!$('#data').value?$('#data'):$('#nome')).focus();return}
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(buildMsg().text)}`,'_blank');
 });
 render();
 
