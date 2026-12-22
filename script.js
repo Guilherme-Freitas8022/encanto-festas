@@ -86,7 +86,7 @@ if(fine&&!calm){
 }
 // confete no hero
 (()=>{
-  if(calm) return;
+  if(calm||!fine||innerWidth<760) return;
   const cv=$('#conf'),ctx=cv.getContext('2d'),cols=['#FFF2C3','#56D786','#C38F47','#FBA3A0'];
   let w,h,P=[];
   const size=()=>{w=cv.width=cv.offsetWidth;h=cv.height=cv.offsetHeight};size();addEventListener('resize',size);
