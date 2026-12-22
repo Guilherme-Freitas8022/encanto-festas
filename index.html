@@ -13,13 +13,13 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Encantô Festas","description":"Locação para festas: painéis, boleiras, bandejas, peças decorativas, rechauds e docinhos.","telephone":"+55 24 99214-6460","image":"assets/logo.jpg","sameAs":["https://www.instagram.com/encantofesta.2026"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Great+Vibes&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Great+Vibes&family=Pacifico&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{
   --verde:#02874C; --musgo:#24431D; --baunilha:#FFF2C3; --creme:#FDEDDD;
   --brigadeiro:#873B02; --caramelo:#C38F47; --menta:#56D786; --rosa:#FBA3A0;
   --card:#FFF8EC; --r:28px;
-  --serif:'Instrument Serif',serif; --script:'Great Vibes',cursive; --sans:'DM Sans',system-ui,sans-serif;
+  --logo:'Pacifico','Great Vibes',cursive; --serif:'Instrument Serif',serif; --script:'Great Vibes',cursive; --sans:'DM Sans',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -73,8 +73,8 @@ nav{position:fixed;inset:40px 0 auto;z-index:50}
 .hero::after{width:420px;height:420px;left:-140px;bottom:-140px;background:radial-gradient(circle,rgba(255,242,195,.18),transparent 65%)}
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
 .hero .eyebrow{color:#bfe9c9}
-.hero h1{font-size:clamp(3rem,7.4vw,6rem);margin:1rem 0 1.4rem}
-.hero h1 em{display:block;color:#fff}
+.hero h1{font-family:var(--logo);font-size:clamp(2.4rem,5.2vw,4.4rem);line-height:1.22;margin:1rem 0 1.4rem;text-shadow:0 4px 0 rgba(36,67,29,.35)}
+.hero h1 em{display:block;font-style:normal;color:#fff}
 .hero p{max-width:30rem;font-size:1.15rem;opacity:.92;margin-bottom:2rem}
 .hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
 .seal{position:relative;justify-self:center;width:min(420px,80vw);animation:float 5s ease-in-out infinite}
@@ -115,7 +115,7 @@ section{padding:6rem 0}
 .btn-main{position:relative;overflow:hidden}
 .btn-main::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:shine 3.4s infinite}
 @keyframes shine{60%,100%{left:140%}}
-.hero h1 em{background:linear-gradient(90deg,#fff,var(--baunilha),#fff);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:grad 6s linear infinite}
+.hero h1 em{background:linear-gradient(90deg,#fff,var(--baunilha),#fff);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:grad 6s linear infinite;text-shadow:none;filter:drop-shadow(0 4px 0 rgba(36,67,29,.35))}
 @keyframes grad{to{background-position:200% 0}}
 
 /* founder */
@@ -182,7 +182,7 @@ section{padding:6rem 0}
 .sel span{background:var(--baunilha);border-radius:999px;padding:.35rem .5rem .35rem .9rem;font-weight:600;font-size:.88rem;display:inline-flex;gap:.4rem;align-items:center}
 .sel button{border:0;background:var(--musgo);color:var(--baunilha);width:20px;height:20px;border-radius:50%;cursor:pointer;line-height:1}
 .form .btn{width:100%;justify-content:center;margin-top:1.4rem}
-.quote h2{color:var(--baunilha)}.quote h2 em{color:#fff}
+.quote h2,footer h2,.step h3{font-family:var(--logo);font-weight:400;line-height:1.25}.quote h2{color:var(--baunilha);font-size:clamp(2rem,4.2vw,3.2rem)}.quote h2 em{color:#fff;font-style:normal}footer h2{font-size:clamp(2rem,4.5vw,3.4rem)}.step h3{font-size:1.5rem}
 .quote p{opacity:.9;max-width:28rem}
 .mini-seal{width:130px;border-radius:50%;margin-top:2rem;animation:float 6s ease-in-out infinite}
 @media(max-width:860px){.quote-grid{grid-template-columns:1fr}}
