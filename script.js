@@ -60,7 +60,7 @@ function render(){
   localStorage.setItem('enc_cart',JSON.stringify([...cart]));
   const n=[...cart.values()].reduce((a,b)=>a+b,0);
   $('#cnt').textContent=n?`(${n})`:'';
-  const nc=$('#navcnt');nc.hidden=!n;nc.textContent=n;
+  const nc=$('#navcnt');nc.hidden=!n;nc.textContent=n;const mb=$('#mbn');if(mb)mb.textContent=n?n+(n>1?' itens':' item')+' no pedido':'Monte seu pedido';
   $('#cart').innerHTML=cart.size?[...cart].map(([name,q])=>`<div class="ci"><span>${esc(name)}${PRICE[name]?`<small>${money(PRICE[name]*q)}</small>`:'<small>sob consulta</small>'}</span><div class="qty"><button type="button" data-q="-1" data-n="${esc(name)}" aria-label="Diminuir">−</button><output>${q}</output><button type="button" data-q="1" data-n="${esc(name)}" aria-label="Aumentar">+</button></div></div>`).join(''):'<div class="empty">Seu pedido está vazio. Toque num item abaixo ou <a href="#catalogo">veja o catálogo</a>.</div>';
   $('#quick').innerHTML=items.filter(x=>!cart.has(x.n)).map(x=>`<button type="button" class="tg" data-add="${esc(x.n)}">+ ${esc(x.n)}</button>`).join('');
   document.querySelectorAll('.add').forEach(b=>{const on=cart.has(b.dataset.add);b.classList.toggle('in',on);b.textContent=on?'✓ No pedido':'Adicionar'});
@@ -140,3 +140,11 @@ const set=o=>{u.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
 b.addEventListener('click',()=>set(!u.classList.contains('open')));
 u.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
 document.addEventListener('click',e=>{if(!e.target.closest('.nav-in'))set(false)});})();
+
+// voltar ao topo + barra fixa de reserva (celular)
+(()=>{const t=$('#totop'),m=$('#mbar'),o=$('#orcamento');if(!t||!m||!o)return;
+t.hidden=false;m.hidden=false;
+t.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+const upd=()=>{const y=scrollY,r=o.getBoundingClientRect(),inOrc=r.top<innerHeight*.7&&r.bottom>0;
+t.classList.toggle('show',y>900);m.classList.toggle('show',y>600&&!inOrc)};
+addEventListener('scroll',upd,{passive:true});upd();})();
